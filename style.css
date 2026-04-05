@@ -1,0 +1,674 @@
+/* style.css */
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ---------------ヘッダーメニュー---------------- */
+#menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 118px;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    padding: 2px 0 0 3rem;
+    z-index: 10;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 6px rgba(82, 98, 126, 0.144);
+}
+
+button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.header_icon_size {
+    width: 20px;
+}
+
+.header_button
+{
+    margin: 2px;
+    padding: 5px
+}
+
+.kp {
+    background: #ffe5cc;
+}
+
+.pl {
+    background: #ccf2ff;
+}
+
+.info {
+    background: #ddd;
+}
+
+.success {
+    border: 2px solid rgb(155, 157, 255);
+    color: rgb(155, 157, 255);
+}
+
+.fail {
+    border: 2px solid rgb(255, 164, 164);
+    color: rgb(255, 164, 164);
+}
+
+.split-column-block {
+    border: 2px solid #c6c4da;
+    color: #000000;
+}
+
+.block-wrapper {
+    margin: 25px 0 12px;
+    position: relative;
+    padding-top: 15px;
+    padding: 15px 10px 10px 10px;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.block-wrapper.kp {
+    background: #ffe5cc;
+}
+
+.block-wrapper.pl {
+    background: #ccf2ff;
+}
+
+.block-wrapper.info {
+    background: #f0f0f0;
+}
+
+.block-wrapper.secret {
+    background: #fff;
+}
+
+.block-wrapper.secret .block-label {
+    color: #fff;
+}
+
+.block-wrapper.secret-1 {
+    background: #fff0f0;
+}
+
+.block-wrapper.secret-2 {
+    background: #fffef0;
+}
+
+.block-wrapper.secret-3 {
+    background: #f0f8ff;
+}
+
+.block-wrapper.secret-4 {
+    background: #f0fff0;
+}
+
+.block-wrapper.kp > .block-label {
+    background: #e6ab71;
+    color: #fff;
+}
+
+.block-wrapper.pl > .block-label {
+    background: #6aa9e9;
+    color: #fff;
+}
+
+.block-wrapper.success > .block-label {
+    background: #fff;
+    color: #7885ca;
+    font-size: 14px;
+}
+
+.block-wrapper.fail > .block-label {
+    background: #fff;
+    color: #e08080;
+    font-size: 14px;
+}
+
+.block-wrapper.info > .block-label {
+    background: #b8b8b8;
+    color: #fff;
+}
+
+.block-wrapper.secret-1 > .block-label {
+    background: #ff6b6b;
+    color: #fff;
+}
+
+.block-wrapper.secret-2 > .block-label {
+    background: #ffa500;
+    color: #fff;
+}
+
+.block-wrapper.secret-3 > .block-label {
+    background: #4488cc;
+    color: #fff;
+}
+
+.block-wrapper.secret-4 > .block-label {
+    background: #44aa44;
+    color: #fff;
+}
+
+.block-wrapper.split-column-block > .block-label {
+    background: #c6c4da;
+    color: #fff;
+}
+
+.split-row-block{
+    border: 2px solid #c6c4da;
+    color: #000000;
+}
+
+.block-wrapper.split-row-block > .block-label {
+    background: #c6c4da;
+    color: #fff;
+}
+
+.divider {
+    width: 2px;
+    height: 80px;
+    margin: 15px;
+    background-color: #4236ac2f;
+}
+
+.color-dropdown-toggle {
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.select::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+    transform: rotate(45deg);
+    margin-left: 2px;
+}
+
+.font_deco_icon {
+    width: 35px;
+    height: 28px;
+    font-size: 16px;
+}
+
+.select_box_fonttype {
+    width: 120px;
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+.select_box_fontsize {
+    width: 60px;
+    padding: 4px 5px;
+    font-size: 14px;
+}
+
+.select_box_heading {
+    width: 90px;
+    padding: 10px 10px;
+    font-size: 14px;
+}
+
+.select_box_divhig {
+    width: 55px;
+    padding: 8px 5px 8px 10px;
+    font-size: 14px;
+}
+
+.info_icon_size {
+    width: 24px;
+    font-size: 16px;
+}
+
+.header_under {
+    margin-top: 7px;
+}
+
+.button_kpmemo {
+    background: #ffe5cc;
+}
+
+.button_plmuke {
+    background: #ccf2ff;
+}
+
+.button_judge {
+    background: #e6f7e1;
+}
+
+.button_info {
+    background: #dee1f3;
+}
+
+.button_divhig {
+    background: #f8dcd8;
+}
+
+.button_divhor {
+    background: #e1ecf8;
+}
+
+.info_button {
+    width: 70px;
+    padding: 8px 10px;
+    margin-right: 5px;
+}
+
+.handout_button {
+    width: 30px;
+    padding: 8px 10px;
+    margin-right: 5px;
+}
+
+.ho1 {
+    background: rgb(255, 229, 229);
+}
+
+.ho2 {
+    background: rgb(247, 241, 218);
+}
+
+.ho3 {
+    background: rgb(231, 243, 255);
+}
+
+.ho4 {
+    background: rgb(230, 255, 230);
+}
+
+.group_common.group_haudout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.group_common.group_haudout .handout_title {
+    display: block;
+    width: auto;
+    text-align: center;
+}
+
+/* -------------------------------------------- */
+
+#container {
+    display: flex;
+    width: 100%;
+    margin-top: 120px;
+}
+
+#sidebar {
+    width: 230px;
+    background: #eee;
+    padding: 10px;
+    overflow: auto;
+}
+
+#editor {
+    flex: 1;
+    padding: 40px;
+    overflow: auto;
+    transition: margin 0.3s;
+    outline: none;
+}
+
+/* 左が開いている時 */
+#editor.shift-left {
+    margin-left: 250px;
+}
+
+/* 右が開いている時 */
+#editor.shift-right {
+    margin-right: 300px;
+}
+
+.tabArea {
+    position: fixed;
+    right: 0;
+    top: 120px;
+    width: 40px;
+}
+
+.tab {
+    background: #3e437eb9;
+    color: #fff;
+    padding: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.panel {
+    position: fixed;
+    right: -300px;
+    top: 120px;
+    width: 300px;
+    height: calc(100% - 100px);
+    background: #fafafa;
+    transition: 0.3s;
+    overflow: auto;
+}
+
+.panel.open {
+    right: 0;
+}
+
+.block {
+    border: 2px solid #ccc;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+.block-content {
+    padding: 10px;
+    min-height: 40px;
+}
+
+.block-label {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    color: #fff;
+    padding: 3px 8px 5px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 左タブ */
+.tabArea.left {
+    position: fixed;
+    left: 0;
+    top: 120px;
+    width: 40px;
+    transition: 0.3s;
+}
+
+/* 左パネル開いたらタブも移動 */
+.tabArea.left.open {
+    left: 250px;
+}
+
+/* 右タブ */
+.tabArea.right {
+    position: fixed;
+    right: 0;
+    top: 120px;
+    width: 40px;
+    transition: 0.3s;
+}
+
+/* 右パネル開いたらタブも移動 */
+.tabArea.right.open {
+    right: 300px;
+}
+
+/* 共通パネル */
+.panel {
+    position: fixed;
+    top: 120px;
+    width: 250px;
+    height: calc(100% - 100px);
+    background: #fafafa;
+    transition: 0.3s;
+    overflow: auto;
+    z-index: 5;
+}
+
+/* 左パネル */
+.leftPanel {
+    left: -250px;
+}
+
+.leftPanel.open {
+    left: 0;
+}
+
+/* 右パネル */
+.panel:not(.leftPanel) {
+    right: -300px;
+    width: 300px;
+}
+
+.panel.open:not(.leftPanel) {
+    right: 0;
+}
+
+.tabArea {
+    z-index: 20;
+}
+
+.fs-10 { font-size: 10px; }
+.fs-11 { font-size: 11px; }
+.fs-12 { font-size: 12px; }
+.fs-13 { font-size: 13px; }
+.fs-14 { font-size: 14px; }
+.fs-15 { font-size: 15px; }
+.fs-16 { font-size: 16px; }
+.fs-17 { font-size: 17px; }
+.fs-18 { font-size: 18px; }
+.fs-19 { font-size: 19px; }
+.fs-20 { font-size: 20px; }
+
+#outline {
+    list-style: none;
+    padding: 0;
+}
+
+#outline li {
+    margin: 4px 0;
+    padding-left: 0;
+}
+
+#outline ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 0;
+}
+
+#outline .outline-toggle {
+    display: inline-block;
+    width: 16px;
+    user-select: none;
+}
+
+#outline li span:not(.outline-toggle):hover {
+    text-decoration: underline;
+    color: #0066cc;
+}
+
+/* 見出しレベルごとにインデント */
+#outline .h1 { padding-left: 5px; }
+#outline .h2 { padding-left: 15px; }
+#outline .h3 { padding-left: 25px; }
+#outline .h4 { padding-left: 35px; }
+#outline .h5 { padding-left: 45px; }
+#outline .h6 { padding-left: 55px; }
+
+#outline li.active {
+    background: #bbb;
+}
+
+/* -----------文字色、背景色の変更----------- */
+.color-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 3px 6px;
+}
+
+.color-btn .icon {
+    font-size: 16px;
+    color: #000;
+}
+
+.color-line {
+    width: 20px;
+    height: 3px;
+    background: black; /* 初期色 */
+    margin-top: 2px;
+}
+
+.color-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.color-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    padding: 10px;
+    width: 280px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    z-index: 20;
+}
+
+.color-dropdown.hidden {
+    display: none;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+}
+
+.color-grid.recent {
+    grid-template-columns: repeat(8, 1fr);
+}
+
+.color-swatch {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+}
+
+.color-menu-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #f3f3f3;
+    cursor: pointer;
+}
+
+.recent-group {
+    margin-top: 10px;
+}
+
+.recent-label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.split-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.split-column-block {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.split-column-block .block-content {
+    min-height: 100px;
+}
+
+/* モーダル---------------------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 250px;
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 5px;
+}
+
+.modal-buttons {
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  margin: 0 5px;
+}
+/* ---------------------- */
+
+/* ネスト */
+.block-content {
+  padding: 8px;
+}
+
+.block-content .block-wrapper {
+  margin-top: 6px;
+}
+
+.block-content .block-wrapper {
+  font-size: 0.9em;
+}
+/* ---------------------- */
+
+.block-content {
+    margin-top: 20px;
+}
+
+.block-content:focus {
+    outline: none;
+    background-color: #fff6f7;
+    border-radius: 6px;
+    /* outline: none; 消したいとき */
+}

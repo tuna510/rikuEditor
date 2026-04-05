@@ -1,0 +1,217 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CoCエディタ（りく用）</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div id="labelModal" class="modal hidden">
+  <div class="modal-content">
+    <p>ラベル名を入力</p>
+    <div id="modalInputs"></div>
+    <div class="modal-buttons">
+      <button onclick="confirmLabels()">OK</button>
+      <button onclick="closeModal()">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<body>
+
+    <div id="menu">
+        <div>
+            <!--- インポート・エクスポート --->
+            <div class="group_common group_file">
+                <button onclick="importText()" class="header_button"><img src="./img/import.png"
+                        class="header_icon_size"></button>
+            </div>
+            <button onclick="exportText()" class="header_button"><img src="./img/export.png"
+                    class="header_icon_size"></button>
+            <button onclick="exportHTML()" class="header_button"><img src="./img/html_export.png"
+                    class="header_icon_size"></button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!--- フォント --->
+        <div class="group_common group_font">
+            <select onchange="format('fontName', this.value)" class="select_box_fonttype">
+                <option>Arial</option>
+                <option>serif</option>
+            </select>
+
+            <select id="fontSizeSelect" onchange="setFontSize(this.value)" class="select_box_fontsize">
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16" selected>16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+            </select>
+
+            <!---フォントカラー、装飾--->
+            <div class="header_under">
+
+                <button onclick="format('bold')" class="font_deco_icon"><b>B</b></button>
+                <button onclick="format('underline')" class="font_deco_icon"><u>U</u></button>
+                <!-- 文字色 -->
+                <div class="color-wrapper">
+                    <button type="button" class="color-btn" onclick="applyTextColor()">
+                        <span class="icon">🖊️</span>
+                        <div id="textColorDisplay" class="color-line"></div>
+                    </button>
+                    <button type="button" class="color-dropdown-toggle select"
+                        onclick="toggleTextColorMenu(event)"></button>
+
+                    <div id="textColorMenu" class="color-dropdown hidden" onclick="event.stopPropagation()">
+                        <div class="color-grid" id="presetTextColors"></div>
+                        <button type="button" class="color-menu-button" onclick="openTextColorPicker()">その他の色</button>
+                        <div class="recent-group">
+                            <div class="recent-label">最近の色</div>
+                            <div id="recentTextColors" class="color-grid recent"></div>
+                        </div>
+                    </div>
+                </div>
+                <input type="color" id="textColorPicker" onchange="setTextColor(this.value)" hidden>
+
+                <!-- 背景色 -->
+                <div class="color-wrapper">
+                    <button type="button" class="color-btn" onclick="applyBgColor()">
+                        <span class="icon">A</span>
+                        <div id="bgColorDisplay" class="color-line"></div>
+                    </button>
+                    <button type="button" class="color-dropdown-toggle select"
+                        onclick="toggleBgColorMenu(event)"></button>
+
+                    <div id="bgColorMenu" class="color-dropdown hidden" onclick="event.stopPropagation()">
+                        <div class="color-grid" id="presetBgColors"></div>
+                        <button type="button" class="color-menu-button" onclick="openBgColorPicker()">その他の色</button>
+                        <div class="recent-group">
+                            <div class="recent-label">最近の色</div>
+                            <div id="recentBgColors" class="color-grid recent"></div>
+                        </div>
+                    </div>
+                </div>
+                <input type="color" id="bgColorPicker" onchange="setBgColor(this.value)" hidden>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ★ 見出し1～6 -->
+        <div class="group_common group_heading">
+            <select onchange="insertHeading(this.value)" class="select_box_heading">
+                <option value="">見出し</option>
+                <option value="h1">見出し1</option>
+                <option value="h2">見出し2</option>
+                <option value="h3">見出し3</option>
+                <option value="h4">見出し4</option>
+                <option value="h5">見出し5</option>
+                <option value="h6">見出し6</option>
+            </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="group_common group_kppl_memo">
+            <button onclick="insertKP()" class="info_button button_kpmemo">KPメモ</button>
+            <div class="header_under">
+                <button onclick="insertPL()" class="info_button button_plmuke">PL向け</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="group_common group_info_judge">
+            <button onclick="insertJudge()" class="info_button button_judge">技能</button>
+            <div class="header_under">
+                <button onclick="createLabeledBlock('情報', 'info')" class="info_button button_info">情報</button>
+            </div>
+        </div>
+
+
+        <div class="group_common group_division">
+            <button onclick="insertSplitColumns()" class="info_button button_divhig">分割縦</button>
+                <select id="splitCountSelect" class="select_box_divhig">
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+            </select>
+            <div class="header_under">
+                <button onclick="insertSplitDivhor('分割', 'split')" class="info_button button_divhor">分割横</button>
+                <button onclick="insertIcon('🎵')" class="info_icon_size">🎵</button>
+                <button onclick="insertIcon('🗺️')" class="info_icon_size">🗺️</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="group_common group_haudout">
+            <div class="header_under">
+                <button onclick="insertSecret(1)" class="handout_button ho1">1</button>
+                <button onclick="insertSecret(2)" class="handout_button ho2">2</button>
+            </div>
+            <div class="header_under">
+                <button onclick="insertSecret(3)" class="handout_button ho3">3</button>
+                <button onclick="insertSecret(4)" class="handout_button ho4">4</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="container">
+        <div id="editor">
+            <div class="block-content" contenteditable="true"><br></div>
+        </div>
+    </div>
+
+    <!-- 左タブ -->
+    <div class="tabArea left">
+        <div class="tab" onclick="toggleLeftPanel('sidebar')">目次</div>
+    </div>
+
+    <!-- 左パネル化 -->
+    <div id="sidebar" class="panel leftPanel">
+        <select id="headingLevel">
+            <option value="h1">見出し1</option>
+            <option value="h2">見出し2</option>
+            <option value="h3">見出し3</option>
+            <option value="h4">見出し4</option>
+            <option value="h5">見出し5</option>
+            <option value="h6">見出し6</option>
+        </select>
+        <ul id="outline"></ul>
+    </div>
+
+    <!-- 右タブ -->
+    <div class="tabArea right">
+        <div class="tab" onclick="toggleRightPanel('npcPanel')">ＮＰＣ</div>
+        <div class="tab" onclick="toggleRightPanel('memoPanel')">メモ</div>
+        <div class="tab" onclick="toggleRightPanel('bgPanel')">背景</div>
+    </div>
+
+    <div id="npcPanel" class="panel">
+        <h3>NPC</h3>
+        <button onclick="addNPC()">キャラクター追加</button>
+        <div id="npcList"></div>
+    </div>
+
+    <div id="memoPanel" class="panel">
+        <textarea></textarea>
+        <textarea></textarea>
+        <textarea></textarea>
+    </div>
+
+    <div id="bgPanel" class="panel">
+        <textarea></textarea>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
